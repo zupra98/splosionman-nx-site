@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#39;Splosion Man — Nintendo Switch port</title>
+<meta name="description" content="A work-in-progress port of the Xbox 360 game 'Splosion Man to the Nintendo Switch, built on ReXGlue and reNut.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="nav">
+    <span class="brand">splosionman-nx</span>
+    <span class="nav-links">
+      <a href="#what">What</a>
+      <a href="#status">Status</a>
+      <a href="#how">How</a>
+      <a href="#build">Build</a>
+      <a href="#notes">Notes</a>
+    </span>
+  </nav>
+
+  <div class="hero-body">
+    <p class="eyebrow">Work in progress &middot; no release yet</p>
+    <h1>&#39;Splosion Man<span class="sep"> &rarr; </span>Nintendo&nbsp;Switch</h1>
+    <p class="lede">
+      A port of the 2009 Xbox Live Arcade game by Twisted Pixel.
+      The game code is translated to C++ on the PC, and a Direct3D&nbsp;9 level
+      renderer draws it on the Switch through deko3d.
+    </p>
+    <p class="facts">
+      <span>Title ID <code>5841098F</code></span>
+      <span>Entry <code>0x82216278</code></span>
+      <span>Renderer: reNut</span>
+      <span>Target: deko3d</span>
+    </p>
+  </div>
+</header>
+
+<main>
+
+  <section id="what">
+    <h2>What this is</h2>
+    <div class="grid-2">
+      <div>
+        <p>
+          This project takes the original <code>default.xex</code> from a copy you own,
+          and runs it on the Switch. No game data is in this repository.
+        </p>
+        <p>
+          The port starts from a shared base: <strong>renut_nx_ultimate_base</strong>.
+          That base carries the fixes from more than 20 finished ports, plus the
+          renderer, the shader translator and the deko3d backend.
+        </p>
+        <p>
+          The old attempt used a Vulkan translation layer. It reached gameplay but
+          stayed at about 10 FPS, because each draw cost about 79&nbsp;µs and each frame
+          needed about 900 draws. That layer cannot get to 60 FPS. This tree does not
+          use it.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Two builds, one tree</h3>
+        <ul class="plain">
+          <li><strong>PC build</strong> — a test harness. D3D12 or Vulkan. It tells us
+            if the game logic and the renderer work.</li>
+          <li><strong>Switch build</strong> — the product. An <code>.nro</code> file
+            that runs on the console with deko3d.</li>
+        </ul>
+        <p class="small">
+          The PC build is not a PC port. It is only a faster way to find mistakes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <h2>Status</h2>
+    <p class="small">Last update: 9 December 2026.</p>
+
+    <table class="status">
+      <thead>
+        <tr><th>Milestone</th><th>Work</th><th>State</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>M0</td>
+          <td>Tools, base tree, PC build runs</td>
+          <td><span class="tag done">done</span></td>
+        </tr>
+        <tr>
+          <td>M1</td>
+          <td>Game code generation, 221 files, 0 unresolved calls</td>
+          <td><span class="tag done">done</span></td>
+        </tr>
+        <tr>
+          <td>M2</td>
+          <td>Shaders: dump, translate, package</td>
+          <td><span class="tag part">next</span></td>
+        </tr>
+        <tr>
+          <td>M3</td>
+          <td>First Switch <code>.nro</code></td>
+          <td><span class="tag todo">not started</span></td>
+        </tr>
+        <tr>
+          <td>M4</td>
+          <td>Gameplay in emulator, compare with PC</td>
+          <td><span class="tag todo">not started</span></td>
+        </tr>
+        <tr>
+          <td>M5</td>
+          <td>Run on the console, record FPS</td>
+          <td><span class="tag todo">not started</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Works</h3>
+        <ul class="plain">
+          <li>Code generation: 0 unresolved branches, 0 fatal call sites.</li>
+          <li>PC build starts and plays audio.</li>
+          <li>Renderer starts: D3D12 on the RTX 2080, swapchain of 3 images.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Does not work yet</h3>
+        <ul class="plain">
+          <li>No picture. The window is black.</li>
+          <li>No renderer hook is bound to this game yet.</li>
+          <li>No Switch <code>.nro</code> has been built.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Why the screen is black</h3>
+        <p class="small">
+          The renderer needs to catch the game's own present and clear calls.
+          The hook table still holds the addresses of a different game, and the hook
+          switch is off. So the renderer starts, but nothing reaches it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+
+    <ol class="pipe">
+      <li><span>Xbox 360 code</span><em>PowerPC, from <code>default.xex</code></em></li>
+      <li><span>ReXGlue codegen</span><em>Static translation to C++</em></li>
+      <li><span>reNut</span><em>Direct3D-level renderer</em></li>
+      <li><span>plume</span><em>Graphics abstraction</em></li>
+      <li><span>deko3d</span><em>Switch GPU</em></li>
+    </ol>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Our part</h3>
+        <ul class="plain">
+          <li>Write the manifest and run code generation from this game's own data.</li>
+          <li>Bind the renderer's hooks to this game's functions. Each address needs
+            proof from disassembly before it goes in.</li>
+          <li>Build the shader package from this game's shaders.</li>
+          <li>Measure on the console. The console decides the speed.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Proof we already have</h3>
+        <p class="small">Both hooks are read from the game image at base <code>0x82000000</code>:</p>
+        <pre><code>D3DDevice_Swap     0x82236F58
+  the only caller of VdSwap; stub 0x826D8484
+
+D3DDevice_Present  0x82237588
+  copies 28 bytes from device+12656, calls Swap last
+  swap count at device+16560</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="build">
+    <h2>Build it</h2>
+
+    <h3>PC harness</h3>
+    <pre><code>set RENUT=ON
+tools\build_pc.bat
+
+# output
+app\out\pc\renut.exe</code></pre>
+
+    <h3>Switch (product)</h3>
+    <pre><code>tools\build_switch.bat
+
+# output
+app\out\switch\renut.nro</code></pre>
+
+    <h3>Requirements</h3>
+    <ul class="plain">
+      <li>Windows, Visual Studio 2022 with the C++ workload.</li>
+      <li>CMake and Ninja.</li>
+      <li>devkitPro with devkitA64, in WSL or Docker, for the Switch build.</li>
+      <li>About 60&nbsp;GB free on the work disk. Builds must not run on a full system drive.</li>
+      <li>Your own copy of the game, extracted outside the repository.</li>
+    </ul>
+    <p class="small">
+      The code generation step is the slow part: about 12 minutes, and only when
+      generated code changes. A normal build after that takes about a minute.
+    </p>
+  </section>
+
+  <section id="notes">
+    <h2>Notes and rules</h2>
+    <div class="grid-2">
+      <div>
+        <ul class="plain">
+          <li>Never commit, upload or share game data, generated code or shaders.</li>
+          <li>Copy the base, then add the game. Never patch the game tree toward the base.</li>
+          <li>No speed number comes from an emulator run. Only the console counts.</li>
+          <li>Each renderer address needs disassembly proof, written beside it in the config.</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h3>You need the game</h3>
+        <p class="small">
+          This page and the repository hold no game files. To build, you must own
+          &#39;Splosion Man and extract your own <code>default.xex</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="credits">
+    <h2>Credits</h2>
+    <ul class="plain cols">
+      <li><strong>Twisted Pixel</strong> — made &#39;Splosion Man (2009).</li>
+      <li><strong>ReXGlue</strong> — translates Xbox 360 code to C++.</li>
+      <li><strong>reNut</strong> by masterspike52 — Direct3D-level renderer.</li>
+      <li><strong>renut_nx_ultimate_base</strong> — shared Switch base and deko3d backend.</li>
+      <li><strong>plume</strong> and <strong>deko3d</strong> — Switch graphics layer.</li>
+    </ul>
+    <p class="small">
+      This is a hobby project. It is not approved by or connected to Twisted Pixel,
+      Microsoft or Nintendo.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>splosionman-nx &middot; work in progress &middot; 9 December 2026</p>
+</footer>
+
+</body>
+</html>
