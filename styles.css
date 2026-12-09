@@ -39,6 +39,7 @@ code {
 }
 
 pre {
+  max-width: 100%;
   background: #0a090c;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -159,10 +160,11 @@ ul + p.small, ol + p.small { margin-top: 1rem; }
   gap: 1rem;
   margin-top: 1.2rem;
 }
-.grid-2 { grid-template-columns: 1fr 1fr; }
-.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .card {
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -224,7 +226,7 @@ ol.pipe {
   margin: 0 0 0.5rem;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.6rem;
 }
 ol.pipe li {
@@ -259,15 +261,15 @@ footer p {
 }
 
 @media (max-width: 860px) {
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  ol.pipe { grid-template-columns: 1fr 1fr; }
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  ol.pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   ul.cols { columns: 1; }
 }
 
 @media (max-width: 560px) {
   .hero { padding-bottom: 3rem; }
   h1 { font-size: 1.9rem; }
-  ol.pipe { grid-template-columns: 1fr; }
+  ol.pipe { grid-template-columns: minmax(0, 1fr); }
   .nav-links { gap: 0.9rem; }
   table.status { font-size: 0.86rem; }
   table.status th, table.status td { padding: 0.55rem 0.5rem; }
