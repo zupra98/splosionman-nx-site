@@ -182,14 +182,17 @@ table.status {
   border-collapse: collapse;
   margin: 1rem 0 1.4rem;
   font-size: 0.94rem;
-  display: block;
-  overflow-x: auto;
-  white-space: nowrap;
+  table-layout: fixed;
 }
 table.status th, table.status td {
   text-align: left;
   padding: 0.7rem 0.9rem;
   border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+table.status th:first-child, table.status td:first-child {
+  width: 3.6rem;
+  padding-left: 0;
 }
 table.status th {
   color: var(--muted);
@@ -263,6 +266,9 @@ footer p {
 
 @media (max-width: 560px) {
   .hero { padding-bottom: 3rem; }
+  h1 { font-size: 1.9rem; }
   ol.pipe { grid-template-columns: 1fr; }
   .nav-links { gap: 0.9rem; }
+  table.status { font-size: 0.86rem; }
+  table.status th, table.status td { padding: 0.55rem 0.5rem; }
 }
