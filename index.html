@@ -96,7 +96,7 @@
         </tr>
         <tr>
           <td>M2</td>
-          <td>Renderer hooks: bind the game's Direct3D calls</td>
+          <td>Renderer hooks: device, Present, Clear and the draws bound</td>
           <td><span class="tag part">in progress</span></td>
         </tr>
         <tr>
@@ -122,28 +122,32 @@
         <h3>Works</h3>
         <ul class="plain">
           <li>Code generation: 0 unresolved branches, 0 fatal call sites.</li>
-          <li>PC build starts and plays audio.</li>
-          <li>Renderer starts: D3D12 on the RTX 2080, swapchain of 3 images.</li>
-          <li><strong>The first hook fires.</strong> The game's Swap call reaches our
-            code: 5 swaps logged, device <code>0x40015580</code>.</li>
+          <li>PC build starts; the renderer runs D3D12 with a swapchain of 3 images.</li>
+          <li><strong>The game's own device is ours.</strong> CreateDevice, Swap, Present,
+            the presentation parameters, Clear, DrawVertices and DrawIndexedVertices are
+            hooked. Every address is proved from the game image.</li>
+          <li><strong>Clear runs before every Swap.</strong> Flags 0x3F (colour, depth,
+            stencil), colour 0xFFFFFFFF. The window is white now, not black.</li>
         </ul>
       </div>
       <div class="card">
         <h3>Does not work yet</h3>
         <ul class="plain">
-          <li>No picture. The window is black.</li>
-          <li>The game still creates its own device: the create call is not
-            hooked, so the renderer never sees the device the game draws with.</li>
+          <li>The game stops about 10 seconds into the intro movie
+            (<code>intro1.wmv</code>) and stays idle.</li>
+          <li>No draw call has run yet, so there is no geometry: only the clear
+            colour is on screen.</li>
+          <li>Audio goes silent when the intro stops.</li>
           <li>No Switch <code>.nro</code> has been built.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Why the screen is black</h3>
+        <h3>Why there is no picture yet</h3>
         <p class="small">
-          The renderer starts, but the game's own Direct3D creates the device and
-          draws into its own buffers. Only the Swap call is ours so far, so the
-          frame is presented with nothing drawn into it. The next hooks are the
-          device create, the presentation parameters, Clear and the draws.
+          The game's clear paints the back buffer white, and Present copies it to
+          the automatic front buffer, so the window is white. No draw has reached
+          the renderer yet: the game stops in its intro before the first one. The
+          next step is that stall, then the draws that are already bound.
         </p>
       </div>
     </div>
@@ -173,13 +177,21 @@
       </div>
       <div class="card">
         <h3>Proof we already have</h3>
-        <p class="small">Both hooks are read from the game image at base <code>0x82000000</code>:</p>
+        <p class="small">Every hook is read from the game image at base <code>0x82000000</code>:</p>
         <pre><code>D3DDevice_Swap     0x82236F58
   the only caller of VdSwap; stub 0x826D8484
 
 D3DDevice_Present  0x82237588
   copies 28 bytes from device+12656, calls Swap last
-  swap count at device+16560</code></pre>
+  swap count at device+16560
+
+D3DDevice_Clear    0x82236688
+  48 instructions: colour scale aG, then ClearF per rect
+
+D3DDevice_DrawVertices          0x82232C20
+D3DDevice_DrawIndexedVertices   0x82233010
+  four functions of Poker Smash's sizes in a row,
+  streams at device+1920, indices at device+6016</code></pre>
       </div>
     </div>
   </section>
@@ -254,7 +266,7 @@ app\out\switch\renut.nro</code></pre>
 </main>
 
 <footer>
-  <p>splosionman-nx &middot; work in progress &middot; 9 December 2026</p>
+  <p>splosionman-nx &middot; work in progress &middot; 10 December 2026</p>
 </footer>
 
 </body>
