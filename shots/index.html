@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#39;Splosion Man port — screened at 58 s to 70 s</title>
+<link rel="stylesheet" href="../styles.css?v=3">
+<style>
+  .shots { max-width: 1000px; margin: 0 auto; padding: 24px 16px 64px; }
+  .shots h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .shots p.lede { margin: 0 0 28px; color: #b9c2cc; }
+  .shot { margin: 0 0 36px; }
+  .shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid #2a313a; display: block; }
+  .shot h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .shot p { margin: 8px 0 0; color: #b9c2cc; font-size: .95rem; }
+  .tag { display: inline-block; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase;
+         padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+  .before { background: #6b2b2b; color: #ffe3e3; }
+  .after { background: #1f5c34; color: #dcffe8; }
+  a.back { color: #ffb066; }
+</style>
+</head>
+<body>
+<main class="shots">
+  <p><a class="back" href="../">&larr; Project page</a></p>
+  <h1>Screenshots from the PC test build</h1>
+  <p class="lede">Title screen, 58 s to 70 s after start. Windows test copy (Direct3D 12). The Switch build is not made yet.</p>
+
+  <figure class="shot">
+    <h2>Before pass 119 <span class="tag before">old</span></h2>
+    <img src="title-before.jpg" alt="Old title screen: logo reads only SPLOSION, two black bands above and below">
+    <p>Two black bands. The logo says "SPLOSION" only: the target was built 384 lines tall, so the bottom
+       336 lines of the game's 720-line picture were cut off.</p>
+  </figure>
+
+  <figure class="shot">
+    <h2>After pass 119, 70 s <span class="tag after">now</span></h2>
+    <img src="title-after.jpg" alt="Title screen after the fix: full SPLOSION MAN logo and the lab room, no black bands">
+    <p>Full 16:9 picture. "SPLOSION MAN" is complete, the lab room reaches its floor, and there are no bands.</p>
+  </figure>
+
+  <figure class="shot">
+    <h2>After pass 119, 60 s <span class="tag after">now</span></h2>
+    <img src="title-after-60s.jpg" alt="Same title screen at 60 s, the logo behind an explosion animation frame">
+    <p>The same fix, a different moment of the title animation.</p>
+  </figure>
+
+  <figure class="shot">
+    <h2>Loading screen <span class="tag before">known stop</span></h2>
+    <img src="loading.jpg" alt="Loading screen: LOADING LEVEL 1-1 with character art">
+    <p>After START and Single Player the game stops here. Level 1-1 does not load yet.</p>
+  </figure>
+</main>
+</body>
+</html>
