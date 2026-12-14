@@ -123,32 +123,29 @@
         <h3>Works</h3>
         <ul class="plain">
           <li>Code generation: 0 unresolved branches, 0 fatal call sites.</li>
-          <li>PC build starts; the renderer runs D3D12 with a swapchain of 3 images.</li>
-          <li><strong>The game's own device is ours.</strong> CreateDevice, Swap, Present,
-            the presentation parameters, Clear, DrawVertices and DrawIndexedVertices are
-            hooked. Every address is proved from the game image.</li>
-          <li><strong>Clear runs before every Swap.</strong> Flags 0x3F (colour, depth,
-            stencil), colour 0xFFFFFFFF. The window is white now, not black.</li>
+          <li>PC build runs: D3D12 renderer, swapchain of 3 images.</li>
+          <li><strong>Title, menu and the level's first lab scene draw</strong>, in full 16:9
+            (<a href="shots/">screenshots</a>). The title fix is pass 119.</li>
+          <li>A on the menu leaves the loading screen in under 10 s and shows the lab scene at
+            30 FPS.</li>
         </ul>
       </div>
       <div class="card">
         <h3>Does not work yet</h3>
         <ul class="plain">
-          <li>The game stops about 10 seconds into the intro movie
-            (<code>intro1.wmv</code>) and stays idle.</li>
-          <li>No draw call has run yet, so there is no geometry: only the clear
-            colour is on screen.</li>
-          <li>Audio goes silent when the intro stops.</li>
+          <li>The run dies 0.6 to 58 s after the movie is stopped: the movie worker thread
+            faults on a null decoder object (pass 120).</li>
+          <li>No gameplay frame yet: the run never gets past the opening lab scene.</li>
           <li>No Switch <code>.nro</code> has been built.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Why there is no picture yet</h3>
+        <h3>What stops it now</h3>
         <p class="small">
-          The game's clear paints the back buffer white, and Present copies it to
-          the automatic front buffer, so the window is white. No draw has reached
-          the renderer yet: the game stops in its intro before the first one. The
-          next step is that stall, then the draws that are already bound.
+          The level load finishes; the run then dies in the movie player. The media
+          session's decoder field (+0x58) is 0, so <code>sub_82182990</code> reads
+          the guest word at 0x30 (1.0f) as a pointer and faults. The next step is a
+          guarded hook on that function, then a run.
         </p>
       </div>
     </div>
