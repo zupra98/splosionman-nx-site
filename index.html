@@ -126,17 +126,19 @@
           <li>PC build runs: D3D12 renderer, swapchain of 3 images.</li>
           <li><strong>Title, menu and the level's first lab scene draw</strong>, in full 16:9
             (<a href="shots/">screenshots</a>). The title fix is pass 119.</li>
-          <li>A on the menu leaves the loading screen in under 10 s and shows the lab scene at
-            30 FPS.</li>
+          <li>A on the menu leaves the loading screen in under 10 s and opens the Single Player
+            confirm screen at 30 FPS.</li>
         </ul>
       </div>
       <div class="card">
         <h3>Does not work yet</h3>
         <ul class="plain">
-          <li>The run dies 0.6 to 58 s after the movie is stopped: the movie worker thread
-            faults on a null decoder object (pass 120).</li>
-          <li>No gameplay frame yet: the run never gets past the opening lab scene.</li>
-          <li>No Switch <code>.nro</code> has been built.</li>
+          <li>The Single Player confirm screen draws without its text (the Start / Go Back
+            options).</li>
+          <li>The window's picture pops between the lab and flat blue on the front end.</li>
+          <li>A on the confirm screen starts the level, and the run then dies in the movie
+            player (a bad media object).</li>
+          <li>No gameplay frame yet. No Switch <code>.nro</code> has been built.</li>
         </ul>
       </div>
       <div class="card">
