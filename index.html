@@ -133,9 +133,11 @@
       <div class="card">
         <h3>Does not work yet</h3>
         <ul class="plain">
-          <li>The Single Player confirm screen draws without its text (the Start / Go Back
-            options).</li>
-          <li>The window's picture pops between the lab and flat blue on the front end.</li>
+          <li>The Single Player confirm screen's text (the Start / Go Back options) is drawn
+            every frame and then covered by the scene. The text draws are there; the order is
+            wrong.</li>
+          <li>The window's picture pops between the lab and flat blue on the front end. The
+            game's own picture for the window has both states, so the copy is not the cause.</li>
           <li>A on the confirm screen starts the level, and the run then dies in the movie
             player (a bad media object).</li>
           <li>No gameplay frame yet. No Switch <code>.nro</code> has been built.</li>
@@ -144,7 +146,9 @@
       <div class="card">
         <h3>What stops it now</h3>
         <p class="small">
-          The level load finishes; the run then dies in the movie player. The media
+          The window's two states are now traced: the canvas is never resolved, and the picture the
+          game draws for it alternates on its own. The confirm screen's text is drawn and covered.
+          The level load finishes, and the run then dies in the movie player. The media
           session's decoder field (+0x58) is 0, so <code>sub_82182990</code> reads
           the guest word at 0x30 (1.0f) as a pointer and faults. The next step is a
           guarded hook on that function, then a run.
