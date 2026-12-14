@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>&#39;Splosion Man port — screened at 58 s to 70 s</title>
+<title>&#39;Splosion Man port — screenshots</title>
 <link rel="stylesheet" href="../styles.css?v=3">
 <style>
   .shots { max-width: 1000px; margin: 0 auto; padding: 24px 16px 64px; }
@@ -17,6 +17,7 @@
          padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
   .before { background: #6b2b2b; color: #ffe3e3; }
   .after { background: #1f5c34; color: #dcffe8; }
+  .new { background: #2b4a6b; color: #dbeaff; }
   a.back { color: #ffb066; }
 </style>
 </head>
@@ -24,7 +25,7 @@
 <main class="shots">
   <p><a class="back" href="../">&larr; Project page</a></p>
   <h1>Screenshots from the PC test build</h1>
-  <p class="lede">Title screen, 58 s to 70 s after start. Windows test copy (Direct3D 12). The Switch build is not made yet.</p>
+  <p class="lede">The Windows test copy (Direct3D 12), 1280&times;720 game picture. The Switch build is not made yet.</p>
 
   <figure class="shot">
     <h2>Before pass 119 <span class="tag before">old</span></h2>
@@ -34,21 +35,43 @@
   </figure>
 
   <figure class="shot">
-    <h2>After pass 119, 70 s <span class="tag after">now</span></h2>
+    <h2>After pass 119, 70 s <span class="tag after">fixed</span></h2>
     <img src="title-after.jpg" alt="Title screen after the fix: full SPLOSION MAN logo and the lab room, no black bands">
     <p>Full 16:9 picture. "SPLOSION MAN" is complete, the lab room reaches its floor, and there are no bands.</p>
   </figure>
 
   <figure class="shot">
-    <h2>After pass 119, 60 s <span class="tag after">now</span></h2>
+    <h2>After pass 119, 60 s <span class="tag after">fixed</span></h2>
     <img src="title-after-60s.jpg" alt="Same title screen at 60 s, the logo behind an explosion animation frame">
     <p>The same fix, a different moment of the title animation.</p>
   </figure>
 
   <figure class="shot">
-    <h2>Loading screen <span class="tag before">known stop</span></h2>
+    <h2>Main menu, 62 s <span class="tag new">new</span></h2>
+    <img src="menu.jpg" alt="Main menu: Single Player, Achievements, Multiplayer, Help and Options, Return to Game Library">
+    <p>START at 60 s opens the menu. The title art behind it is the same picture, drawn correctly.</p>
+  </figure>
+
+  <figure class="shot">
+    <h2>Level 1-1 opening, 82 s <span class="tag new">new</span></h2>
+    <img src="level-scene.jpg" alt="The lab of level 1-1: the professor stands by a console, Splosion Man's head at the left">
+    <p>A on the menu loads the level: this is the lab scene with the professor, ten seconds later.
+       The game renders it in 3-D (about 3,700 draws a frame at 30 FPS). The loading screen from the old
+       build is already gone.</p>
+  </figure>
+
+  <figure class="shot">
+    <h2>The same scene, 122 s <span class="tag new">new</span></h2>
+    <img src="level-scene-later.jpg" alt="The same lab scene 40 seconds later, the professor in a slightly different pose">
+    <p>The scene is still up 40 s later, and the professor's arm has moved, so the game is running.
+       The run then dies in the movie player (not in the level loader) and the process exits.</p>
+  </figure>
+
+  <figure class="shot">
+    <h2>Loading screen <span class="tag before">older build</span></h2>
     <img src="loading.jpg" alt="Loading screen: LOADING LEVEL 1-1 with character art">
-    <p>After START and Single Player the game stops here. Level 1-1 does not load yet.</p>
+    <p>What the pass-116 build showed for minutes after Single Player. The current build passes this
+       screen in under ten seconds and reaches the lab scene above.</p>
   </figure>
 </main>
 </body>
