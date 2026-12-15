@@ -143,20 +143,54 @@
     </figure>
 
     <div class="grid-3">
+      <figure>
+        <img src="shots/level-grid-1-2.jpg" alt="Time Trial level grid over the lab, level 1-2 highlighted">
+        <figcaption><strong>Pass 128: Time Trial level grid.</strong> RIGHT moves the highlight from 1-1 to 1-2;
+          a press of A loads that level.</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/level-1-1-play.jpg" alt="Splosion Man in the first room of level 1-1">
+        <figcaption><strong>Pass 128: level 1-1 gameplay.</strong> Reached from the grid; the S101 load no longer
+          stalls.</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/level-1-2-play.jpg" alt="Splosion Man in the first room of level 1-2">
+        <figcaption><strong>Pass 128: level 1-2 gameplay.</strong> A second fresh launch, clicked in the grid.</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/level-1-3-play.jpg" alt="Splosion Man in the first room of level 1-3">
+        <figcaption><strong>Pass 128: level 1-3 gameplay.</strong> A third fresh launch, clicked in the grid.</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/loading-1-2.jpg" alt="Loading level 1-2 screen">
+        <figcaption><strong>Pass 128: loading screen.</strong> The loading swirl and text are clean.</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/title-idle-185s.jpg" alt="Press START title screen after 185 seconds idle">
+        <figcaption><strong>Pass 128: title after 185 s idle.</strong> No flicker or blue-pane pop in any frame.</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid-3">
       <div class="card">
         <h3>Works</h3>
         <ul class="plain">
           <li>Code generation: 0 unresolved branches, 0 fatal call sites.</li>
           <li>PC build runs: D3D12 renderer, swapchain of 3 images.</li>
-          <li><strong>Title, menu and the level's first lab scene draw</strong>, in full 16:9
-            (<a href="shots/">screenshots</a>). The title fix is pass 119.</li>
+          <li><strong>Title, menu, level select, loading and gameplay draw</strong> in full 16:9
+            (<a href="shots/">screenshots</a>). The title holds for 185 s idle and across menu, level-select and
+            gameplay returns with no flicker or blue-pane pop (pass 128).</li>
+          <li><strong>The full game (<code>license_mask = 1</code>) works</strong>: Time Trial opens the level grid
+            and levels 1-1, 1-2 and 1-3 load and play from three fresh launches (pass 128).</li>
+          <li><strong>Level 1-1 loads without the heap stall</strong>: shader records are destroyed through Renut's
+            own resource path (pass 128).</li>
           <li>A on the menu leaves the loading screen in under 10 s and opens the Single Player
             confirm screen at 30 FPS.</li>
           <li><strong>The Single Player screen's &quot;Play Trial&quot; and &quot;Time Trial&quot; text</strong>
             (pass 125). It was drawn before the scene picture; the port now draws it again at the end of the frame.</li>
-          <li><strong>The level's first room</strong> (pass 127, screenshot above): after START, A, A the game
-            shows level 1-1's opening room at 105 s. The guarded hook on the movie frame submit
-            <code>0x82182990</code> drops the movie worker's stale submits.</li>
+          <li><strong>Level gameplay and clean level-select textures</strong> (pass 128): the movie/render gate
+            stops the race that popped the title window and broke transition frames; S101, S102 and S103 load
+            from the grid with no giant yellow, cream or black texture frames.</li>
         </ul>
       </div>
       <div class="card">
@@ -164,25 +198,17 @@
         <ul class="plain">
           <li>The confirm screen's Start / Go Back text is the same kind of draw as the one pass 125 fixed;
             it is not checked there yet.</li>
-          <li>The full game (not the demo): <code>license_mask = 1</code> stops the title at &quot;PRESS START&quot;.
-            The demo screen shows &quot;Play Trial&quot;.</li>
-          <li>The window's picture pops between the lab and flat blue on the front end. The
-            game's own picture for the window has both states, so the copy is not the cause.</li>
-          <li>About 2 s after the level's first room appears the run dies in the movie worker's transition
-            helper <code>0x82153220</code>: the level start frees the media object while the worker still reads it.</li>
-          <li>No gameplay frame with the HUD or player control yet. No Switch <code>.nro</code> has been built.</li>
+          <li>Level 1-7 and later locked levels do not load from the grid yet (1-1, 1-2 and 1-3 do).</li>
+          <li>No Switch <code>.nro</code> has been built and no console run has been made.</li>
         </ul>
       </div>
       <div class="card">
         <h3>What stops it now</h3>
         <p class="small">
-          The level start draws its first room, then the movie worker (a thread left over from the
-          front-end movie) keeps working on events whose media decoder is gone or being freed. Pass 127
-          routes every call to the movie frame submit <code>0x82182990</code> through a guard: it drops a
-          call whose object has no valid body or list, and the transition helper <code>0x82153220</code> is
-          skipped when its decoder chain breaks. The dropped frames are stale, but the helper still reads the
-          same objects while the level start frees them (a race), so the run dies about 2 s after the level
-          picture shows.
+          Nothing on the tested path: title, menu, level grid, levels 1-1, 1-2 and 1-3, pause and exit back
+          to the title all run. Pass 128 serializes the logic step against the render worker so the worker
+          never walks movie objects that the level start is freeing, and routes shader-record frees through
+          Renut's resource path. Locked levels (1-7 and later) and the Switch build are the next work.
         </p>
       </div>
     </div>
