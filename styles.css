@@ -274,3 +274,10 @@ footer p {
   table.status { font-size: 0.86rem; }
   table.status th, table.status td { padding: 0.55rem 0.5rem; }
 }
+
+/* Pass 125: the before and after pictures on the main page */
+.shots-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0 8px; }
+.shots-pair figure { margin: 0; }
+.shots-pair img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #2a313a; }
+.shots-pair figcaption { margin-top: 8px; color: #b9c2cc; font-size: .92rem; }
+@media (max-width: 640px) { .shots-pair { grid-template-columns: minmax(0, 1fr); } }

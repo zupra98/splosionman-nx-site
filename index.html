@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>&#39;Splosion Man — Nintendo Switch port</title>
 <meta name="description" content="A work-in-progress port of the Xbox 360 game 'Splosion Man to the Nintendo Switch, built on ReXGlue and reNut.">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -78,7 +78,7 @@
 
   <section id="status">
     <h2>Status</h2>
-    <p class="small">Last update: 14 December 2026.</p>
+    <p class="small">Last update: 15 December 2026.</p>
 
     <table class="status">
       <thead>
@@ -118,6 +118,20 @@
       </tbody>
     </table>
 
+    <div class="shots-pair">
+      <figure>
+        <img src="shots/pass125-before.jpg" alt="Single Player screen before pass 125: the scientist in the lab, no text in the middle">
+        <figcaption><strong>Before pass 125.</strong> The Single Player screen: no &quot;Play Trial&quot; or
+          &quot;Time Trial&quot; text. The game drew it, then the scene picture covered it.</figcaption>
+      </figure>
+      <figure>
+        <img src="shots/play-trial-shown.jpg" alt="Single Player screen after pass 125: the scientist in the lab with Play Trial and Time Trial in the middle, B Back and A Select at the bottom right">
+        <figcaption><strong>After pass 125.</strong> &quot;Play Trial&quot; and &quot;Time Trial&quot; show over the
+          scene, with B Back / A Select. The port keeps those text draws and makes them again just before the frame
+          image is resolved.</figcaption>
+      </figure>
+    </div>
+
     <div class="grid-3">
       <div class="card">
         <h3>Works</h3>
@@ -128,14 +142,17 @@
             (<a href="shots/">screenshots</a>). The title fix is pass 119.</li>
           <li>A on the menu leaves the loading screen in under 10 s and opens the Single Player
             confirm screen at 30 FPS.</li>
+          <li><strong>The Single Player screen's &quot;Play Trial&quot; and &quot;Time Trial&quot; text</strong>
+            (pass 125). It was drawn before the scene picture; the port now draws it again at the end of the frame.</li>
         </ul>
       </div>
       <div class="card">
         <h3>Does not work yet</h3>
         <ul class="plain">
-          <li>The Single Player confirm screen's text (the Start / Go Back options) is drawn
-            every frame and then covered by the scene. The text draws are there; the order is
-            wrong.</li>
+          <li>The confirm screen's Start / Go Back text is the same kind of draw as the one pass 125 fixed;
+            it is not checked there yet.</li>
+          <li>The full game (not the demo): <code>license_mask = 1</code> stops the title at &quot;PRESS START&quot;.
+            The demo screen shows &quot;Play Trial&quot;.</li>
           <li>The window's picture pops between the lab and flat blue on the front end. The
             game's own picture for the window has both states, so the copy is not the cause.</li>
           <li>A on the confirm screen starts the level, and the run then dies in the movie
