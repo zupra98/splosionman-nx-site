@@ -166,8 +166,9 @@
         <figcaption><strong>Pass 128: loading screen.</strong> The loading swirl and text are clean.</figcaption>
       </figure>
       <figure>
-        <img src="shots/title-idle-185s.jpg" alt="Press START title screen after 185 seconds idle">
-        <figcaption><strong>Pass 128: title after 185 s idle.</strong> No flicker or blue-pane pop in any frame.</figcaption>
+        <img src="shots/menu-idle-198s.jpg" alt="Main menu with the lab window after 198 seconds idle">
+        <figcaption><strong>Pass 128: main menu after 198 s idle.</strong> No flicker or blue-pane pop in any frame
+          (the Press START title also held for 185 s idle).</figcaption>
       </figure>
     </div>
 
@@ -178,8 +179,8 @@
           <li>Code generation: 0 unresolved branches, 0 fatal call sites.</li>
           <li>PC build runs: D3D12 renderer, swapchain of 3 images.</li>
           <li><strong>Title, menu, level select, loading and gameplay draw</strong> in full 16:9
-            (<a href="shots/">screenshots</a>). The title holds for 185 s idle and across menu, level-select and
-            gameplay returns with no flicker or blue-pane pop (pass 128).</li>
+            (<a href="shots/">screenshots</a>). The title holds for 185 s idle, the main menu for 198 s idle, and
+            level-select and gameplay returns plus re-entry are clean with no flicker or blue-pane pop (pass 128).</li>
           <li><strong>The full game (<code>license_mask = 1</code>) works</strong>: Time Trial opens the level grid
             and levels 1-1, 1-2 and 1-3 load and play from three fresh launches (pass 128).</li>
           <li><strong>Level 1-1 loads without the heap stall</strong>: shader records are destroyed through Renut's
