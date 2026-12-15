@@ -28,6 +28,14 @@
   <p class="lede">The Windows test copy (Direct3D 12), 1280&times;720 game picture. The Switch build is not made yet.</p>
 
   <figure class="shot">
+    <h2>Single Player screen, 97 s &#8212; the text shows <span class="tag after">fixed</span></h2>
+    <img src="play-trial-shown.jpg" alt="The Single Player screen: the scientist in the lab with Play Trial and Time Trial in the middle, B Back and A Select at the bottom right">
+    <p>&quot;Play Trial&quot; and &quot;Time Trial&quot; now show over the scene, with B Back / A Select. The game
+       draws that text as UP draws before the frame&#39;s full-screen picture, so the picture covered it. The port now
+       keeps those draws and makes them again just before the frame image is resolved (pass 125).</p>
+  </figure>
+
+  <figure class="shot">
     <h2>Before pass 119 <span class="tag before">old</span></h2>
     <img src="title-before.jpg" alt="Old title screen: logo reads only SPLOSION, two black bands above and below">
     <p>Two black bands. The logo says "SPLOSION" only: the target was built 384 lines tall, so the bottom
