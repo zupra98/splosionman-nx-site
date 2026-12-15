@@ -132,6 +132,16 @@
       </figure>
     </div>
 
+    <figure class="shot-wide">
+      <img src="shots/level-first-room.jpg" alt="The level's first room: Splosion Man in the lab, the game's machine on the left,
+        the exit door behind him, the scientist's remains on the floor">
+      <figcaption><strong>Pass 127: the level's first room.</strong> START at 80 s, A on the Single Player screen at 92 s,
+        A to start the level at 100 s. This frame is at 105 s (run 153). The guarded hook on the movie frame submit
+        <code>0x82182990</code> drops the movie worker's stale submits (objects with no valid body or list), so the level's
+        own picture is drawn. The run still dies about 2 s later inside the movie worker's transition helper.
+      </figcaption>
+    </figure>
+
     <div class="grid-3">
       <div class="card">
         <h3>Works</h3>
@@ -144,6 +154,9 @@
             confirm screen at 30 FPS.</li>
           <li><strong>The Single Player screen's &quot;Play Trial&quot; and &quot;Time Trial&quot; text</strong>
             (pass 125). It was drawn before the scene picture; the port now draws it again at the end of the frame.</li>
+          <li><strong>The level's first room</strong> (pass 127, screenshot above): after START, A, A the game
+            shows level 1-1's opening room at 105 s. The guarded hook on the movie frame submit
+            <code>0x82182990</code> drops the movie worker's stale submits.</li>
         </ul>
       </div>
       <div class="card">
@@ -155,20 +168,21 @@
             The demo screen shows &quot;Play Trial&quot;.</li>
           <li>The window's picture pops between the lab and flat blue on the front end. The
             game's own picture for the window has both states, so the copy is not the cause.</li>
-          <li>A on the confirm screen starts the level, and the run then dies in the movie
-            player (a bad media object).</li>
-          <li>No gameplay frame yet. No Switch <code>.nro</code> has been built.</li>
+          <li>About 2 s after the level's first room appears the run dies in the movie worker's transition
+            helper <code>0x82153220</code>: the level start frees the media object while the worker still reads it.</li>
+          <li>No gameplay frame with the HUD or player control yet. No Switch <code>.nro</code> has been built.</li>
         </ul>
       </div>
       <div class="card">
         <h3>What stops it now</h3>
         <p class="small">
-          The window's two states are now traced: the canvas is never resolved, and the picture the
-          game draws for it alternates on its own. The confirm screen's text is drawn and covered.
-          The level load finishes, and the run then dies in the movie player. The media
-          session's decoder field (+0x58) is 0, so <code>sub_82182990</code> reads
-          the guest word at 0x30 (1.0f) as a pointer and faults. The next step is a
-          guarded hook on that function, then a run.
+          The level start draws its first room, then the movie worker (a thread left over from the
+          front-end movie) keeps working on events whose media decoder is gone or being freed. Pass 127
+          routes every call to the movie frame submit <code>0x82182990</code> through a guard: it drops a
+          call whose object has no valid body or list, and the transition helper <code>0x82153220</code> is
+          skipped when its decoder chain breaks. The dropped frames are stale, but the helper still reads the
+          same objects while the level start frees them (a race), so the run dies about 2 s after the level
+          picture shows.
         </p>
       </div>
     </div>
