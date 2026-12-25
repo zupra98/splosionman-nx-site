@@ -78,7 +78,7 @@
 
   <section id="status">
     <h2>Status</h2>
-    <p class="small">Last update: 15 December 2026.</p>
+    <p class="small">Last update: 25 December 2026 (passes 172-178).</p>
 
     <table class="status">
       <thead>
@@ -98,38 +98,78 @@
         <tr>
           <td>M2</td>
           <td>Renderer hooks: device, Present, Clear and the draws bound</td>
-          <td><span class="tag part">in progress</span></td>
+          <td><span class="tag done">done</span></td>
         </tr>
         <tr>
           <td>M3</td>
-          <td>First Switch <code>.nro</code></td>
-          <td><span class="tag todo">not started</span></td>
+          <td>Switch <code>.nro</code> builds and runs on the console</td>
+          <td><span class="tag done">done</span></td>
         </tr>
         <tr>
           <td>M4</td>
-          <td>Gameplay in emulator, compare with PC</td>
-          <td><span class="tag todo">not started</span></td>
+          <td>Full game: levels 1-1 to 1-3, save and continue</td>
+          <td><span class="tag done">done</span></td>
         </tr>
         <tr>
           <td>M5</td>
-          <td>Run on the console, record FPS</td>
-          <td><span class="tag todo">not started</span></td>
+          <td>Port menu: Switch Settings, HD textures, FSR upscale, achievements, mods</td>
+          <td><span class="tag done">done</span></td>
+        </tr>
+        <tr>
+          <td>M6</td>
+          <td>Picture trail / ghosting: fixed by turning the fast draw path off</td>
+          <td><span class="tag done">done</span></td>
+        </tr>
+        <tr>
+          <td>M7</td>
+          <td>60 FPS at stock clocks</td>
+          <td><span class="tag part">in progress</span></td>
         </tr>
       </tbody>
     </table>
 
-    <div class="shots-pair">
-      <figure>
-        <img src="shots/pass125-before.jpg" alt="Single Player screen before pass 125: the scientist in the lab, no text in the middle">
-        <figcaption><strong>Before pass 125.</strong> The Single Player screen: no &quot;Play Trial&quot; or
-          &quot;Time Trial&quot; text. The game drew it, then the scene picture covered it.</figcaption>
-      </figure>
-      <figure>
-        <img src="shots/play-trial-shown.jpg" alt="Single Player screen after pass 125: the scientist in the lab with Play Trial and Time Trial in the middle, B Back and A Select at the bottom right">
-        <figcaption><strong>After pass 125.</strong> &quot;Play Trial&quot; and &quot;Time Trial&quot; show over the
-          scene, with B Back / A Select. The port keeps those text draws and makes them again just before the frame
-          image is resolved.</figcaption>
-      </figure>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Works</h3>
+        <ul class="plain">
+          <li>Code generation: 0 unresolved branches, 0 fatal call sites.</li>
+          <li><strong>The Switch NRO runs on the console</strong> (pass 172): intro movie, title,
+            menus, level select and level 1-1 gameplay.</li>
+          <li><strong>Title, menu, level select, loading and gameplay draw</strong> in full 16:9
+            (<a href="shots/">screenshots</a>). The title holds for 185 s idle, the main menu for 198 s idle,
+            with no flicker or blue-pane pop.</li>
+          <li><strong>The full game</strong>: levels 1-1, 1-2 and 1-3 end to end, with save and continue
+            (pass 129); gameplay, pause and exit back to the title.</li>
+          <li><strong>The Single Player screen's &quot;Play Trial&quot; and &quot;Time Trial&quot; text</strong>
+            (pass 125), and clean level-select and click textures (pass 128).</li>
+          <li><strong>Switch Settings</strong> inside the game's Help &amp; Options opens the port menu:
+            Mode (handheld / docked), HD textures, FSR 1.0 upscale, achievements and the mods folder
+            (passes 138-150).</li>
+          <li><strong>Trail / ghosting fixed</strong> (pass 175, console run):
+            <code>banjo_renut_fast_draw = false</code> at the toml root draws the room clean, no
+            ghost frames. The fault is inside the fast-draw path; the full path is clean.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Does not work yet</h3>
+        <ul class="plain">
+          <li><strong>60 FPS at stock clocks.</strong> Stock handheld clocks (CPU 1020, GPU 460.8 MHz):
+            room 22-28 FPS, a lighter part of the level 43-57 FPS, menus 53 FPS with fast draws off.</li>
+          <li><strong>The fast-draw path</strong> still makes the trail. It stays off until its fault is fixed.</li>
+          <li>Locked levels (1-7 and later) were not checked.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What stops 60 FPS now</h3>
+        <p class="small">
+          The pass 178 CPU profile of the room: frame time = Main thread + Draw thread, almost exactly
+          (e.g. 19.9 + 14.8 = 34.7 ms of a 35.3 ms frame). The port's movie/render lock (pass 128) makes
+          the main logic step and the draw worker take turns every frame. Next: narrow that lock to the
+          front-end screens only (expected 22-28 &rarr; 36-52 FPS at stock), then cut the Main thread
+          (PGO + LTO build, hand natives) and the GPU so every stage fits in 16.7 ms. The GPU is at
+          16-21 ms and msaa 4 &rarr; 1 changed nothing, so the CPU side is the wall.
+        </p>
+      </div>
     </div>
 
     <figure class="shot-wide">
@@ -137,8 +177,7 @@
         the exit door behind him, the scientist's remains on the floor">
       <figcaption><strong>Pass 127: the level's first room.</strong> START at 80 s, A on the Single Player screen at 92 s,
         A to start the level at 100 s. This frame is at 105 s (run 153). The guarded hook on the movie frame submit
-        <code>0x82182990</code> drops the movie worker's stale submits (objects with no valid body or list), so the level's
-        own picture is drawn. The run still dies about 2 s later inside the movie worker's transition helper.
+        <code>0x82182990</code> drops the movie worker's stale submits, so the level's own picture is drawn.
       </figcaption>
     </figure>
 
@@ -170,48 +209,6 @@
         <figcaption><strong>Pass 128: main menu after 198 s idle.</strong> No flicker or blue-pane pop in any frame
           (the Press START title also held for 185 s idle).</figcaption>
       </figure>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <h3>Works</h3>
-        <ul class="plain">
-          <li>Code generation: 0 unresolved branches, 0 fatal call sites.</li>
-          <li>PC build runs: D3D12 renderer, swapchain of 3 images.</li>
-          <li><strong>Title, menu, level select, loading and gameplay draw</strong> in full 16:9
-            (<a href="shots/">screenshots</a>). The title holds for 185 s idle, the main menu for 198 s idle, and
-            level-select and gameplay returns plus re-entry are clean with no flicker or blue-pane pop (pass 128).</li>
-          <li><strong>The full game (<code>license_mask = 1</code>) works</strong>: Time Trial opens the level grid
-            and levels 1-1, 1-2 and 1-3 load and play from three fresh launches (pass 128).</li>
-          <li><strong>Level 1-1 loads without the heap stall</strong>: shader records are destroyed through Renut's
-            own resource path (pass 128).</li>
-          <li>A on the menu leaves the loading screen in under 10 s and opens the Single Player
-            confirm screen at 30 FPS.</li>
-          <li><strong>The Single Player screen's &quot;Play Trial&quot; and &quot;Time Trial&quot; text</strong>
-            (pass 125). It was drawn before the scene picture; the port now draws it again at the end of the frame.</li>
-          <li><strong>Level gameplay and clean level-select textures</strong> (pass 128): the movie/render gate
-            stops the race that popped the title window and broke transition frames; S101, S102 and S103 load
-            from the grid with no giant yellow, cream or black texture frames.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Does not work yet</h3>
-        <ul class="plain">
-          <li>The confirm screen's Start / Go Back text is the same kind of draw as the one pass 125 fixed;
-            it is not checked there yet.</li>
-          <li>Level 1-7 and later locked levels do not load from the grid yet (1-1, 1-2 and 1-3 do).</li>
-          <li>No Switch <code>.nro</code> has been built and no console run has been made.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>What stops it now</h3>
-        <p class="small">
-          Nothing on the tested path: title, menu, level grid, levels 1-1, 1-2 and 1-3, pause and exit back
-          to the title all run. Pass 128 serializes the logic step against the render worker so the worker
-          never walks movie objects that the level start is freeing, and routes shader-record frees through
-          Renut's resource path. Locked levels (1-7 and later) and the Switch build are the next work.
-        </p>
-      </div>
     </div>
   </section>
 
@@ -328,7 +325,7 @@ app\out\switch\renut.nro</code></pre>
 </main>
 
 <footer>
-  <p>splosionman-nx &middot; work in progress &middot; 10 December 2026</p>
+  <p>splosionman-nx &middot; work in progress &middot; 25 December 2026</p>
 </footer>
 
 </body>
