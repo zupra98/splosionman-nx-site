@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>&#39;Splosion Man port — screenshots</title>
-<link rel="stylesheet" href="../styles.css?v=3">
+<link rel="stylesheet" href="../styles.css?v=4">
 <style>
   .shots { max-width: 1000px; margin: 0 auto; padding: 24px 16px 64px; }
   .shots h1 { font-size: 1.6rem; margin: 0 0 4px; }
@@ -13,115 +13,61 @@
   .shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid #2a313a; display: block; }
   .shot h2 { font-size: 1.05rem; margin: 0 0 8px; }
   .shot p { margin: 8px 0 0; color: #b9c2cc; font-size: .95rem; }
-  .tag { display: inline-block; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase;
-         padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
-  .before { background: #6b2b2b; color: #ffe3e3; }
-  .after { background: #1f5c34; color: #dcffe8; }
-  .new { background: #2b4a6b; color: #dbeaff; }
   a.back { color: #ffb066; }
 </style>
 </head>
 <body>
 <main class="shots">
   <p><a class="back" href="../">&larr; Project page</a></p>
-  <h1>Screenshots from the PC test build</h1>
-  <p class="lede">The Windows test copy (Direct3D 12), 1280&times;720 game picture. The Switch build is not made yet.</p>
+  <h1>Screenshots</h1>
+  <p class="lede">The game running in the port, 1280&times;720. The Switch build draws the same picture.</p>
 
   <figure class="shot">
-    <h2>Level&#39;s first room, 105 s <span class="tag new">new &#183; pass 127</span></h2>
+    <h2>Level 1-1, the first room</h2>
     <img src="level-first-room.jpg" alt="The level's first room: Splosion Man in the lab, the game's machine on the left, the exit door behind him, the scientist's remains on the floor">
-    <p>START at 80 s, A on the Single Player screen at 92 s, A to start the level at 100 s. The guarded hook on the
-       movie frame submit <code>0x82182990</code> drops the movie worker&#39;s stale submits, so the level&#39;s own
-       picture draws. The run still dies about 2 s later in the movie worker&#39;s transition helper.</p>
+    <p>Splosion Man in the lab: the game's machine on the left, the exit door behind him.</p>
   </figure>
 
   <figure class="shot">
-    <h2>Single Player screen, 97 s &#8212; the text shows <span class="tag after">fixed</span></h2>
+    <h2>Title screen</h2>
+    <img src="title-after.jpg" alt="Title screen: full SPLOSION MAN logo and the lab room">
+    <p>Full 16:9 picture. &quot;SPLOSION MAN&quot; is complete and the lab room reaches its floor.</p>
+  </figure>
+
+  <figure class="shot">
+    <h2>Main menu</h2>
+    <img src="menu-idle-198s.jpg" alt="Main menu with the lab window after 198 seconds idle">
+    <p>The main menu holds still: no flicker or blue-pane pop in 198 s idle.</p>
+  </figure>
+
+  <figure class="shot">
+    <h2>Single Player screen</h2>
     <img src="play-trial-shown.jpg" alt="The Single Player screen: the scientist in the lab with Play Trial and Time Trial in the middle, B Back and A Select at the bottom right">
-    <p>&quot;Play Trial&quot; and &quot;Time Trial&quot; now show over the scene, with B Back / A Select. The game
-       draws that text as UP draws before the frame&#39;s full-screen picture, so the picture covered it. The port now
-       keeps those draws and makes them again just before the frame image is resolved (pass 125).</p>
+    <p>&quot;Play Trial&quot; and &quot;Time Trial&quot; show over the scene, with B Back / A Select.</p>
   </figure>
 
   <figure class="shot">
-    <h2>Before pass 119 <span class="tag before">old</span></h2>
-    <img src="title-before.jpg" alt="Old title screen: logo reads only SPLOSION, two black bands above and below">
-    <p>Two black bands. The logo says "SPLOSION" only: the target was built 384 lines tall, so the bottom
-       336 lines of the game's 720-line picture were cut off.</p>
+    <h2>Time Trial level grid</h2>
+    <img src="level-grid-1-2.jpg" alt="Time Trial level grid over the lab, level 1-2 highlighted">
+    <p>RIGHT moves the highlight from 1-1 to 1-2; a press of A loads that level.</p>
   </figure>
 
   <figure class="shot">
-    <h2>After pass 119, 70 s <span class="tag after">fixed</span></h2>
-    <img src="title-after.jpg" alt="Title screen after the fix: full SPLOSION MAN logo and the lab room, no black bands">
-    <p>Full 16:9 picture. "SPLOSION MAN" is complete, the lab room reaches its floor, and there are no bands.</p>
+    <h2>Level 1-2</h2>
+    <img src="level-1-2-play.jpg" alt="Splosion Man in the first room of level 1-2">
+    <p>The first room of level 1-2.</p>
   </figure>
 
   <figure class="shot">
-    <h2>After pass 119, 60 s <span class="tag after">fixed</span></h2>
-    <img src="title-after-60s.jpg" alt="Same title screen at 60 s, the logo behind an explosion animation frame">
-    <p>The same fix, a different moment of the title animation.</p>
+    <h2>Level 1-3</h2>
+    <img src="level-1-3-play.jpg" alt="Splosion Man in the first room of level 1-3">
+    <p>The first room of level 1-3.</p>
   </figure>
 
   <figure class="shot">
-    <h2>Main menu, 62 s <span class="tag new">new</span></h2>
-    <img src="menu.jpg" alt="Main menu: Single Player, Achievements, Multiplayer, Help and Options, Return to Game Library">
-    <p>START at 60 s opens the menu. The title art behind it is the same picture, drawn correctly.</p>
-  </figure>
-
-  <figure class="shot">
-    <h2>Single Player confirm screen, 82 s <span class="tag new">new</span></h2>
-    <img src="level-scene.jpg" alt="A white lab: the professor stands by a console, Splosion Man's head at the left">
-    <p>A on the menu opens this confirm screen, where the game asks to start the level. Its own text
-       (the Start / Go Back options) does not draw: only the B Back / A Select prompt shows.</p>
-  </figure>
-
-  <figure class="shot">
-    <h2>The same confirm screen, 122 s <span class="tag new">new</span></h2>
-    <img src="level-scene-later.jpg" alt="The same lab scene 40 seconds later, the professor in a slightly different pose">
-    <p>Still waiting 40 s later, and the professor's arm has moved, so the game runs. The text is
-       missing on both. A again starts the level; the run then dies in the movie player.</p>
-  </figure>
-
-  <figure class="shot">
-    <h2>The window, one frame <span class="tag new">new</span></h2>
-    <img src="pop-a.jpg" alt="The menu window shows the lab room behind the glass">
-    <p>On the menu, the window behind the glass shows the lab room.</p>
-  </figure>
-
-  <figure class="shot">
-    <h2>The same window, a moment later <span class="tag new">new</span></h2>
-    <img src="pop-b.jpg" alt="The same window a moment later: flat blue, the room is gone">
-    <p>A moment later the room is gone and the window is flat blue. It comes back on the next
-       frames: this is the popping you see on the front end.</p>
-  </figure>
-
-  <figure class="shot">
-    <h2>The window's own picture, 12 shots <span class="tag new">new</span></h2>
-    <img src="tex3740-sheet.jpg" alt="Twelve shots of the game's window texture: the room, then a blue pane, then the room again">
-    <p>The picture the game builds for the window, shown on its own. The glass shows the room in some
-       shots and a blue pane in others. The port copies this picture once a frame, and the copy is
-       right: it keeps both states, so the change is in what the game draws.</p>
-  </figure>
-
-  <figure class="shot">
-    <h2>The same picture before the copy, 12 shots <span class="tag new">new</span></h2>
-    <img src="surf43790-sheet.jpg" alt="Twelve shots of the surface the game draws the scene into">
-    <p>The surface the game draws the lab scene into, shown directly. It changes the same way: the
-       room, then the blue pane. So the drawing itself alternates, not the copy.</p>
-  </figure>
-
-  <figure class="shot">
-    <h2>The confirm screen's text is drawn <span class="tag new">new</span></h2>
-    <img src="confirm-84s.jpg" alt="The confirm screen: the lab room, with no Start or Go Back text">
-    <p>On this screen the game draws its "Start" and "Go Back" text every frame, with the right font
-       atlas, and then draws the scene over it. The text is there in the frame: it is covered.</p>
-  </figure>
-
-  <figure class="shot">
-    <h2>Loading screen <span class="tag before">older build</span></h2>
-    <img src="loading.jpg" alt="Loading screen: LOADING LEVEL 1-1 with character art">
-    <p>What the pass-116 build showed for minutes after Single Player. In the pass-119 build the load
-       leaves this screen in under 10 s and reaches the lab scene above.</p>
+    <h2>Loading screen</h2>
+    <img src="loading-1-2.jpg" alt="Loading level 1-2 screen">
+    <p>The loading swirl and text are clean.</p>
   </figure>
 </main>
 </body>

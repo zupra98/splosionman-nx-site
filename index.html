@@ -28,13 +28,15 @@
     <p class="lede">
       A port of the 2009 Xbox Live Arcade game by Twisted Pixel.
       The game code is translated to C++ on the PC, and a Direct3D&nbsp;9 level
-      renderer draws it on the Switch through deko3d.
+      renderer draws it on the Switch through deko3d. The Switch build runs the intro, the title,
+      the menus, level select and level 1-1 at 30-45 FPS at stock clocks.
     </p>
     <p class="facts">
       <span>Title ID <code>5841098F</code></span>
       <span>Entry <code>0x82216278</code></span>
       <span>Renderer: reNut</span>
       <span>Target: deko3d</span>
+      <span>30-45 FPS in a level at stock clocks</span>
     </p>
   </div>
 </header>
@@ -78,7 +80,7 @@
 
   <section id="status">
     <h2>Status</h2>
-    <p class="small">Last update: 25 December 2026 (passes 172-178).</p>
+    <p class="small">Last update: 26 December 2026 (passes 172-180).</p>
 
     <table class="status">
       <thead>
@@ -148,13 +150,17 @@
           <li><strong>Trail / ghosting fixed</strong> (pass 175, console run):
             <code>banjo_renut_fast_draw = false</code> at the toml root draws the room clean, no
             ghost frames. The fault is inside the fast-draw path; the full path is clean.</li>
+          <li><strong>Speed in a level: 30-45 FPS at stock clocks</strong> (pass 179, console run): the main
+            logic step and the draw worker now overlap in a level, so the room runs at 30-45 FPS (mean
+            about 38), up to 50 FPS in lighter parts, almost never below 30 FPS. Pause and exit back to
+            the title work.</li>
         </ul>
       </div>
       <div class="card">
         <h3>Does not work yet</h3>
         <ul class="plain">
           <li><strong>60 FPS at stock clocks.</strong> Stock handheld clocks (CPU 1020, GPU 460.8 MHz):
-            room 22-28 FPS, a lighter part of the level 43-57 FPS, menus 53 FPS with fast draws off.</li>
+            room 30-45 FPS, lighter parts up to 50 FPS, menus 53 FPS with fast draws off.</li>
           <li><strong>The fast-draw path</strong> still makes the trail. It stays off until its fault is fixed.</li>
           <li>Locked levels (1-7 and later) were not checked.</li>
         </ul>
@@ -162,12 +168,12 @@
       <div class="card">
         <h3>What stops 60 FPS now</h3>
         <p class="small">
-          The pass 178 CPU profile of the room: frame time = Main thread + Draw thread, almost exactly
-          (e.g. 19.9 + 14.8 = 34.7 ms of a 35.3 ms frame). The port's movie/render lock (pass 128) makes
-          the main logic step and the draw worker take turns every frame. Next: narrow that lock to the
-          front-end screens only (expected 22-28 &rarr; 36-52 FPS at stock), then cut the Main thread
-          (PGO + LTO build, hand natives) and the GPU so every stage fits in 16.7 ms. The GPU is at
-          16-21 ms and msaa 4 &rarr; 1 changed nothing, so the CPU side is the wall.
+          The pass 180 CPU profile of the room: the Main thread is the limit. It is 89 % of one core,
+          about 24 ms of work a frame, against 16.7 ms for 60 FPS. The Draw thread is 16 ms and the port's
+          render thread 9 ms; total CPU is 2.3 of the 3 cores (62 ms a frame). `msaa_level` 2 gives the same
+          FPS as 4, so the GPU is not the wall. Frames land on vsync steps, so a frame is either 16.7 or
+          33.4 ms. Next: a PGO + LTO build (the compiler learns the game's hot paths), then hand-written
+          fast paths for the top Main-thread functions.
         </p>
       </div>
     </div>
@@ -175,39 +181,26 @@
     <figure class="shot-wide">
       <img src="shots/level-first-room.jpg" alt="The level's first room: Splosion Man in the lab, the game's machine on the left,
         the exit door behind him, the scientist's remains on the floor">
-      <figcaption><strong>Pass 127: the level's first room.</strong> START at 80 s, A on the Single Player screen at 92 s,
-        A to start the level at 100 s. This frame is at 105 s (run 153). The guarded hook on the movie frame submit
-        <code>0x82182990</code> drops the movie worker's stale submits, so the level's own picture is drawn.
+      <figcaption><strong>The level's first room.</strong> START at 80 s, A on the Single Player screen at 92 s,
+        A to start the level at 100 s. The port's hook on the movie frame submit drops the movie worker's stale
+        submits, so the level's own picture is drawn.
       </figcaption>
     </figure>
 
     <div class="grid-3">
       <figure>
         <img src="shots/level-grid-1-2.jpg" alt="Time Trial level grid over the lab, level 1-2 highlighted">
-        <figcaption><strong>Pass 128: Time Trial level grid.</strong> RIGHT moves the highlight from 1-1 to 1-2;
+        <figcaption><strong>Time Trial level grid.</strong> RIGHT moves the highlight from 1-1 to 1-2;
           a press of A loads that level.</figcaption>
       </figure>
       <figure>
         <img src="shots/level-1-1-play.jpg" alt="Splosion Man in the first room of level 1-1">
-        <figcaption><strong>Pass 128: level 1-1 gameplay.</strong> Reached from the grid; the S101 load no longer
+        <figcaption><strong>Level 1-1 gameplay.</strong> Reached from the grid; the S101 load no longer
           stalls.</figcaption>
       </figure>
       <figure>
-        <img src="shots/level-1-2-play.jpg" alt="Splosion Man in the first room of level 1-2">
-        <figcaption><strong>Pass 128: level 1-2 gameplay.</strong> A second fresh launch, clicked in the grid.</figcaption>
-      </figure>
-      <figure>
-        <img src="shots/level-1-3-play.jpg" alt="Splosion Man in the first room of level 1-3">
-        <figcaption><strong>Pass 128: level 1-3 gameplay.</strong> A third fresh launch, clicked in the grid.</figcaption>
-      </figure>
-      <figure>
-        <img src="shots/loading-1-2.jpg" alt="Loading level 1-2 screen">
-        <figcaption><strong>Pass 128: loading screen.</strong> The loading swirl and text are clean.</figcaption>
-      </figure>
-      <figure>
         <img src="shots/menu-idle-198s.jpg" alt="Main menu with the lab window after 198 seconds idle">
-        <figcaption><strong>Pass 128: main menu after 198 s idle.</strong> No flicker or blue-pane pop in any frame
-          (the Press START title also held for 185 s idle).</figcaption>
+        <figcaption><strong>Main menu after 198 s idle.</strong> No flicker or blue-pane pop in any frame.</figcaption>
       </figure>
     </div>
   </section>
@@ -325,7 +318,7 @@ app\out\switch\renut.nro</code></pre>
 </main>
 
 <footer>
-  <p>splosionman-nx &middot; work in progress &middot; 25 December 2026</p>
+  <p>splosionman-nx &middot; work in progress &middot; 26 December 2026</p>
 </footer>
 
 </body>
